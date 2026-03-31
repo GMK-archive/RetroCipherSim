@@ -1,0 +1,91 @@
+﻿<Window x:Class="RetroCipherSim.Themes.ENIACWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ENIAC – Electronic Numerical Integrator and Computer (1945)"
+        Width="700" Height="450"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#1A0F00"
+        FontFamily="Consolas"
+        FontSize="14">
+
+    <Grid Margin="10">
+
+        <!-- Outer frame -->
+        <Border BorderBrush="#CC7A00" BorderThickness="4" CornerRadius="6" Padding="10">
+            <Grid>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="50"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header -->
+                <TextBlock Text="ENIAC CONTROL CONSOLE"
+                           Foreground="#FFCC66"
+                           FontSize="22"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+
+                <!-- Cipher UI -->
+                <StackPanel Grid.Row="1" Margin="10">
+
+                    <TextBlock Text="INPUT MESSAGE:"
+                               Foreground="#FFCC66"/>
+                    <TextBox x:Name="InputBox"
+                             Height="50"
+                             TextWrapping="Wrap"
+                             Background="#331A00"
+                             Foreground="#FFCC66"
+                             BorderBrush="#CC7A00"
+                             Margin="0,0,0,10"/>
+
+                    <TextBlock Text="KEY (for Caesar/Vigenere):"
+                               Foreground="#FFCC66"/>
+                    <TextBox x:Name="KeyBox"
+                             Height="22"
+                             Background="#331A00"
+                             Foreground="#FFCC66"
+                             BorderBrush="#CC7A00"
+                             Margin="0,0,0,10"/>
+
+                    <ComboBox x:Name="CipherMode"
+                              Background="#331A00"
+                              Foreground="#FFCC66"
+                              BorderBrush="#CC7A00"
+                              Margin="0,0,0,10">
+                        <ComboBoxItem Content="Caesar Encode"/>
+                        <ComboBoxItem Content="Caesar Decode"/>
+                        <ComboBoxItem Content="Reverse Caesar Encode"/>
+                        <ComboBoxItem Content="Reverse Caesar Decode"/>
+                        <ComboBoxItem Content="Vigenere Encode"/>
+                        <ComboBoxItem Content="Vigenere Decode"/>
+                    </ComboBox>
+
+                    <Button Content="EXECUTE PROGRAM"
+                            Height="32"
+                            Background="#663300"
+                            Foreground="#FFCC66"
+                            BorderBrush="#CC7A00"
+                            FontWeight="Bold"
+                            Click="Run_Click"
+                            Margin="0,0,0,10"/>
+
+                    <TextBlock Text="OUTPUT:"
+                               Foreground="#FFCC66"/>
+
+                    <TextBox x:Name="OutputBox"
+                             Height="70"
+                             TextWrapping="Wrap"
+                             IsReadOnly="True"
+                             Background="#331A00"
+                             Foreground="#FFCC66"
+                             BorderBrush="#CC7A00"/>
+                </StackPanel>
+
+            </Grid>
+        </Border>
+
+    </Grid>
+</Window>

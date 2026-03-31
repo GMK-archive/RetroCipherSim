@@ -1,0 +1,35 @@
+﻿<Window x:Class="RetroCipherSim.ThemeSelector"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Retro Cipher Simulator - Select System"
+        Width="400" Height="500"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+    <StackPanel Margin="20">
+        <TextBlock Text="Choose system look:" FontSize="18" Margin="0,0,0,10"/>
+        <ListBox x:Name="SystemList" Height="350">
+            <ListBoxItem Tag="Z3">1. Z3 German WW2 PC</ListBoxItem>
+            <ListBoxItem Tag="ENIAC">2. ENIAC</ListBoxItem>
+            <ListBoxItem Tag="UNIX">3. UNIX Terminal</ListBoxItem>
+            <ListBoxItem Tag="DOS1">4. DOS 1.0</ListBoxItem>
+            <ListBoxItem Tag="WIN1">5. Windows 1.0</ListBoxItem>
+            <ListBoxItem Tag="MAC84">6. Apple Macintosh 1984</ListBoxItem>
+            <ListBoxItem Tag="WIN31">7. Windows 3.1</ListBoxItem>
+            <ListBoxItem Tag="WIN95">8. Windows 95</ListBoxItem>
+            <ListBoxItem Tag="WIN98">9. Windows 98</ListBoxItem>
+            <ListBoxItem Tag="MAC01">10. Mac OS 2001</ListBoxItem>
+            <ListBoxItem Tag="WINME">11. Windows ME / 2000</ListBoxItem>
+            <ListBoxItem Tag="WINXP">12. Windows XP</ListBoxItem>
+            <ListBoxItem Tag="N64DD">13. Nintendo 64 DD</ListBoxItem>
+            <ListBoxItem Tag="DREAMCAST">14. Sega Dreamcast</ListBoxItem>
+            <ListBoxItem Tag="SEGACD">15. Sega CD</ListBoxItem>
+            <ListBoxItem Tag="AMIGA">16. Amiga Workbench</ListBoxItem>
+            <ListBoxItem Tag="IBM5150">17. IBM 5150</ListBoxItem>
+            <ListBoxItem Tag="C64">18. Commodore 64</ListBoxItem>
+            <ListBoxItem Tag="ZXSPEC">19. ZX Spectrum</ListBoxItem>
+            <ListBoxItem Tag="ATARIST">20. Atari ST</ListBoxItem>
+        </ListBox>
+
+        <Button Content="Start" Margin="0,10,0,0" Height="30" Click="Start_Click"/>
+    </StackPanel>
+</Window>

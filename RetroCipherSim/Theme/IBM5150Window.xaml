@@ -1,0 +1,89 @@
+﻿<Window x:Class="RetroCipherSim.Themes.IBM5150Window"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="IBM Personal Computer 5150"
+        Width="640" Height="400"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="Black"
+        FontFamily="Consolas"
+        FontSize="14">
+
+    <Grid Margin="10">
+
+        <Border BorderBrush="#00FF00" BorderThickness="2">
+            <Grid Background="Black" Margin="5">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header -->
+                <TextBlock Text="IBM Personal Computer 5150 - Cipher Utility"
+                           Foreground="#00FF00"
+                           Margin="2"/>
+
+                <!-- Terminal-style content -->
+                <StackPanel Grid.Row="1" Margin="2">
+
+                    <TextBlock Text="A> ENTER MESSAGE"
+                               Foreground="#00FF00"/>
+                    <TextBox x:Name="InputBox"
+                             Height="50"
+                             TextWrapping="Wrap"
+                             Background="Black"
+                             Foreground="#00FF00"
+                             BorderBrush="#00FF00"
+                             Margin="0,0,0,10"/>
+
+                    <TextBlock Text="A> ENTER KEY (for Caesar/Vigenere)"
+                               Foreground="#00FF00"/>
+                    <TextBox x:Name="KeyBox"
+                             Height="22"
+                             Background="Black"
+                             Foreground="#00FF00"
+                             BorderBrush="#00FF00"
+                             Margin="0,0,0,10"/>
+
+                    <TextBlock Text="A> SELECT MODE"
+                               Foreground="#00FF00"/>
+                    <ComboBox x:Name="CipherMode"
+                              Background="Black"
+                              Foreground="#00FF00"
+                              BorderBrush="#00FF00"
+                              Margin="0,0,0,10">
+                        <ComboBoxItem Content="Caesar Encode"/>
+                        <ComboBoxItem Content="Caesar Decode"/>
+                        <ComboBoxItem Content="Reverse Caesar Encode"/>
+                        <ComboBoxItem Content="Reverse Caesar Decode"/>
+                        <ComboBoxItem Content="Vigenere Encode"/>
+                        <ComboBoxItem Content="Vigenere Decode"/>
+                    </ComboBox>
+
+                    <Button Content="A> RUN"
+                            Width="120"
+                            Height="26"
+                            Background="Black"
+                            Foreground="#00FF00"
+                            BorderBrush="#00FF00"
+                            Click="Run_Click"
+                            Margin="0,0,0,10"/>
+
+                    <TextBlock Text="A> OUTPUT"
+                               Foreground="#00FF00"/>
+
+                    <TextBox x:Name="OutputBox"
+                             Height="60"
+                             TextWrapping="Wrap"
+                             IsReadOnly="True"
+                             Background="Black"
+                             Foreground="#00FF00"
+                             BorderBrush="#00FF00"/>
+                </StackPanel>
+
+            </Grid>
+        </Border>
+
+    </Grid>
+</Window>

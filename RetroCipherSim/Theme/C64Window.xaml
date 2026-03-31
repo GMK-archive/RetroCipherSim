@@ -1,0 +1,98 @@
+﻿<Window x:Class="RetroCipherSim.Themes.C64Window"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Commodore 64"
+        Width="640" Height="400"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#3A3AFF"
+        FontFamily="Consolas"
+        FontSize="16">
+
+    <Grid Margin="10">
+
+        <!-- PETSCII border -->
+        <Border BorderBrush="#6A6AFF" BorderThickness="8">
+            <Grid Background="#3A3AFF" Margin="10">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- C64 Boot Header -->
+                <StackPanel Grid.Row="0" Margin="0,0,0,10">
+                    <TextBlock Text=" *** COMMODORE 64 BASIC V2 ***"
+                               Foreground="#A8A8FF"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text=" 64K RAM SYSTEM  38911 BASIC BYTES FREE"
+                               Foreground="#A8A8FF"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="READY."
+                               Foreground="#A8A8FF"
+                               Margin="0,10,0,0"/>
+                </StackPanel>
+
+                <!-- Input area -->
+                <StackPanel Grid.Row="1">
+
+                    <TextBlock Text="INPUT MESSAGE:"
+                               Foreground="#A8A8FF"/>
+                    <TextBox x:Name="InputBox"
+                             Height="60"
+                             TextWrapping="Wrap"
+                             Background="#3A3AFF"
+                             Foreground="#A8A8FF"
+                             BorderBrush="#A8A8FF"
+                             Margin="0,0,0,10"/>
+
+                    <TextBlock Text="KEY (FOR CAESAR/VIGENERE):"
+                               Foreground="#A8A8FF"/>
+                    <TextBox x:Name="KeyBox"
+                             Height="24"
+                             Background="#3A3AFF"
+                             Foreground="#A8A8FF"
+                             BorderBrush="#A8A8FF"
+                             Margin="0,0,0,10"/>
+
+                    <TextBlock Text="SELECT MODE:"
+                               Foreground="#A8A8FF"/>
+                    <ComboBox x:Name="CipherMode"
+                              Background="#3A3AFF"
+                              Foreground="#A8A8FF"
+                              BorderBrush="#A8A8FF"
+                              Margin="0,0,0,10">
+                        <ComboBoxItem Content="Caesar Encode"/>
+                        <ComboBoxItem Content="Caesar Decode"/>
+                        <ComboBoxItem Content="Reverse Caesar Encode"/>
+                        <ComboBoxItem Content="Reverse Caesar Decode"/>
+                        <ComboBoxItem Content="Vigenere Encode"/>
+                        <ComboBoxItem Content="Vigenere Decode"/>
+                    </ComboBox>
+
+                    <Button Content="RUN"
+                            Width="120"
+                            Height="30"
+                            Background="#3A3AFF"
+                            Foreground="#A8A8FF"
+                            BorderBrush="#A8A8FF"
+                            Click="Run_Click"
+                            Margin="0,0,0,10"/>
+
+                    <TextBlock Text="OUTPUT:"
+                               Foreground="#A8A8FF"/>
+
+                    <TextBox x:Name="OutputBox"
+                             Height="60"
+                             TextWrapping="Wrap"
+                             IsReadOnly="True"
+                             Background="#3A3AFF"
+                             Foreground="#A8A8FF"
+                             BorderBrush="#A8A8FF"/>
+                </StackPanel>
+
+            </Grid>
+        </Border>
+
+    </Grid>
+</Window>

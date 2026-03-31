@@ -1,0 +1,81 @@
+﻿<Window x:Class="RetroCipherSim.Themes.UnixWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="UNIX Terminal"
+        Width="640" Height="400"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="Black"
+        FontFamily="Consolas"
+        FontSize="14">
+
+    <Grid Margin="5">
+        <Border BorderBrush="DarkGreen" BorderThickness="2">
+            <Grid Background="Black" Margin="5">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header line -->
+                <TextBlock Text="unix:~$ retro-cipher"
+                           Foreground="Lime"
+                           Margin="2"/>
+
+                <!-- Terminal-style content -->
+                <StackPanel Grid.Row="1" Margin="2">
+                    <TextBlock Text="unix:~$ # enter message" Foreground="Lime"/>
+                    <TextBlock Text="unix:~$" Foreground="Lime"/>
+                    <TextBox x:Name="InputBox"
+                             Height="40"
+                             TextWrapping="Wrap"
+                             Background="Black"
+                             Foreground="Lime"
+                             BorderBrush="DarkGreen"
+                             Margin="0,0,0,8"/>
+
+                    <TextBlock Text="unix:~$ # key (for Caesar/Vigenere)" Foreground="Lime"/>
+                    <TextBlock Text="unix:~$" Foreground="Lime"/>
+                    <TextBox x:Name="KeyBox"
+                             Height="22"
+                             Background="Black"
+                             Foreground="Lime"
+                             BorderBrush="DarkGreen"
+                             Margin="0,0,0,8"/>
+
+                    <TextBlock Text="unix:~$ # select mode" Foreground="Lime"/>
+                    <ComboBox x:Name="CipherMode"
+                              Background="Black"
+                              Foreground="Lime"
+                              BorderBrush="DarkGreen"
+                              Margin="0,0,0,8">
+                        <ComboBoxItem Content="Caesar Encode"/>
+                        <ComboBoxItem Content="Caesar Decode"/>
+                        <ComboBoxItem Content="Reverse Caesar Encode"/>
+                        <ComboBoxItem Content="Reverse Caesar Decode"/>
+                        <ComboBoxItem Content="Vigenere Encode"/>
+                        <ComboBoxItem Content="Vigenere Decode"/>
+                    </ComboBox>
+
+                    <Button Content="unix:~$ ./run"
+                            Height="26"
+                            Width="120"
+                            Background="Black"
+                            Foreground="Lime"
+                            BorderBrush="DarkGreen"
+                            Click="Run_Click"
+                            Margin="0,0,0,8"/>
+
+                    <TextBlock Text="unix:~$ # output" Foreground="Lime"/>
+                    <TextBox x:Name="OutputBox"
+                             Height="70"
+                             TextWrapping="Wrap"
+                             IsReadOnly="True"
+                             Background="Black"
+                             Foreground="Lime"
+                             BorderBrush="DarkGreen"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

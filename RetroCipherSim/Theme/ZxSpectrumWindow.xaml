@@ -1,0 +1,98 @@
+﻿<Window x:Class="RetroCipherSim.Themes.ZXSpectrumWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ZX Spectrum"
+        Width="640" Height="480"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="Black"
+        FontFamily="Consolas"
+        FontSize="16">
+
+    <Grid Margin="10">
+
+        <!-- Spectrum border -->
+        <Border BorderBrush="#00FFFF" BorderThickness="4">
+            <Grid Background="Black" Margin="6">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- ZX Spectrum header -->
+                <StackPanel Grid.Row="0" Margin="0,0,0,10">
+                    <TextBlock Text=" Sinclair ZX Spectrum BASIC"
+                               Foreground="#FFFF00"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text=" 1982 Sinclair Research Ltd"
+                               Foreground="#FF00FF"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="READY"
+                               Foreground="#00FF00"
+                               Margin="0,10,0,0"/>
+                </StackPanel>
+
+                <!-- Input area -->
+                <StackPanel Grid.Row="1">
+
+                    <TextBlock Text="INPUT MESSAGE:"
+                               Foreground="#00FFFF"/>
+                    <TextBox x:Name="InputBox"
+                             Height="60"
+                             TextWrapping="Wrap"
+                             Background="Black"
+                             Foreground="#00FFFF"
+                             BorderBrush="#00FFFF"
+                             Margin="0,0,0,10"/>
+
+                    <TextBlock Text="KEY (FOR CAESAR/VIGENERE):"
+                               Foreground="#FFFF00"/>
+                    <TextBox x:Name="KeyBox"
+                             Height="24"
+                             Background="Black"
+                             Foreground="#FFFF00"
+                             BorderBrush="#FFFF00"
+                             Margin="0,0,0,10"/>
+
+                    <TextBlock Text="SELECT MODE:"
+                               Foreground="#FF00FF"/>
+                    <ComboBox x:Name="CipherMode"
+                              Background="Black"
+                              Foreground="#FF00FF"
+                              BorderBrush="#FF00FF"
+                              Margin="0,0,0,10">
+                        <ComboBoxItem Content="Caesar Encode"/>
+                        <ComboBoxItem Content="Caesar Decode"/>
+                        <ComboBoxItem Content="Reverse Caesar Encode"/>
+                        <ComboBoxItem Content="Reverse Caesar Decode"/>
+                        <ComboBoxItem Content="Vigenere Encode"/>
+                        <ComboBoxItem Content="Vigenere Decode"/>
+                    </ComboBox>
+
+                    <Button Content="RUN"
+                            Width="120"
+                            Height="30"
+                            Background="Black"
+                            Foreground="#00FF00"
+                            BorderBrush="#00FF00"
+                            Click="Run_Click"
+                            Margin="0,0,0,10"/>
+
+                    <TextBlock Text="OUTPUT:"
+                               Foreground="#FFFF00"/>
+
+                    <TextBox x:Name="OutputBox"
+                             Height="60"
+                             TextWrapping="Wrap"
+                             IsReadOnly="True"
+                             Background="Black"
+                             Foreground="#FFFF00"
+                             BorderBrush="#FFFF00"/>
+                </StackPanel>
+
+            </Grid>
+        </Border>
+
+    </Grid>
+</Window>
